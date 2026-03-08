@@ -1,0 +1,31 @@
+## Ensure modern build tooling so pip can fetch wheels instead of building from source
+pip>=23.1
+setuptools>=65.5.1
+wheel>=0.40.0
+
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+Flask-SocketIO>=5.3.0
+python-socketio>=5.9.0
+python-engineio>=4.7.0
+# NOTE: `torch` is intentionally NOT listed here — install PyTorch separately
+# following the platform and Python-version specific instructions below.
+numpy>=1.24.0
+cryptography>=41.0.0
+pycryptodome>=3.18.0
+python-dotenv>=1.0.0
+
+# PyTorch installation notes (choose one based on your environment):
+# 1) Recommended (Windows): use conda to get compatible wheels for your Python:
+#    conda create -n crypto-py python=3.11 -y
+#    conda activate crypto-py
+#    conda install -c pytorch pytorch torchvision torchaudio cpuonly -y
+# 2) Pip (if a compatible wheel exists for your Python):
+#    pip install --upgrade pip setuptools wheel
+#    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# 3) If you are on Python 3.12 and pip cannot find prebuilt wheels, create the venv
+#    with Python 3.10 or 3.11 instead (recommended) or use conda.
+# 4) If pip tries to build `numpy` from source, install build tooling or prefer wheels:
+#    pip install --upgrade pip setuptools wheel
+#    pip install numpy
+# 5) On Windows, if native builds are required, install "Microsoft C++ Build Tools".    
